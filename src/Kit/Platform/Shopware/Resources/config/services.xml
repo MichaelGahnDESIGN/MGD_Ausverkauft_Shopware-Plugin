@@ -35,5 +35,9 @@
         <service id="Mgd\SoldOut\Kit\Platform\Shopware\ApiController" public="true">
             <argument type="service" id="Mgd\SoldOut\Kit\Platform\Shopware\ShopwareKit"/>
         </service>
+        <!-- Domain-Rückruf Konto verbinden -->
+        <service id="Mgd\SoldOut\Kit\Platform\Shopware\VerifyController" public="true">
+            <argument type="service" id="Mgd\SoldOut\Kit\Platform\Shopware\ShopwareKit"/>
+        </service>
     </services>
 </container>
