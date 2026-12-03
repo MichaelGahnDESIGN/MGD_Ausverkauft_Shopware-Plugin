@@ -4,10 +4,10 @@
     "scripts/assets/package.json": "1a9db7cb052eb153703bd9801f02712a19fd9c91938fc298b75ac94e8970d731",
     "scripts/build-assets.py": "f2a6f111aed7f6bd60da881e80bf6877426e93c78cc4fb4b4347829c10928909",
     "src/Resources/app/storefront/src/main.js": "4d76f08adfb25cf198a26333065fa31c03ce11f32a4f0423525d68ce69d05d16",
-    "src/Resources/app/storefront/src/scss/base.scss": "d2a1986c4422876dd66907e4bc3e8d239b199f5f2a495a10bbf5858afc12db8f"
+    "src/Resources/app/storefront/src/scss/base.scss": "50ea65654e77366c06e5a27e8bfa8ebd7219ee879cc61d73152f87301d476fd1"
   },
   "outputs": {
     "administration/js/mgd-sold-out.js": "cf05651f166bc7e3ce89ddd25efc12a254a117d92161021f45e44733ad4667d2",
-    "storefront/plugin.css": "453b4c690ef33adfb29bf2f82ddbfc200ea2eeaab2017650c652999142c6bb07"
+    "storefront/plugin.css": "9d7a491bb3d52a5b32fa9a0f4d3f8c1146fb693627f69c588f86a60cd2703cb5"
   }
 }

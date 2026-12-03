@@ -4,7 +4,7 @@
 }
 
 .mgd-soldout-box--frame {
-    border: 2px solid #d63638;
+    border: 2px solid #ce1517;
     border-radius: var(--bs-border-radius, 4px);
 }
 
@@ -17,13 +17,11 @@
     align-items: center;
     padding: .35rem .65rem;
     border-radius: .25rem;
-    background: #d63638;
+    background: #ce1517;
     color: #fff;
     font-size: .75rem;
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: .02em;
-    text-transform: uppercase;
     pointer-events: none;
 }
 
@@ -33,12 +31,17 @@
     gap: .25rem;
     margin: 1rem 0;
     padding: .85rem 1rem;
-    border-left: 4px solid #d63638;
-    background: rgba(214, 54, 56, .08);
+    border: 1px solid rgba(206, 21, 23, .35);
+    border-radius: var(--bs-border-radius, 4px);
+    background: rgba(206, 21, 23, .07);
 }
 
+// Label als rotes Schild - lesbar auch auf dunklen Themes
 .mgd-soldout-detail__label {
-    color: #d63638;
+    align-self: flex-start;
+    padding: .15rem .55rem;
+    border-radius: .25rem;
+    background: #ce1517;
+    color: #fff;
     font-weight: 700;
-    text-transform: uppercase;
 }

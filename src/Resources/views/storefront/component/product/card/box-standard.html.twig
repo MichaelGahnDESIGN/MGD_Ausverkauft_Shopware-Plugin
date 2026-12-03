@@ -2,7 +2,7 @@
 
 {% block component_product_box %}
     {% set mgdThresholdEnabled = config('MgdSoldOut.config.thresholdEnabled') %}
-    {% set mgdThreshold = mgdThresholdEnabled ? config('MgdSoldOut.config.stockThreshold')|default(0) : 0 %}
+    {% set mgdThreshold = mgdThresholdEnabled ? max(0, config('MgdSoldOut.config.stockThreshold')|default(0)) : 0 %}
     {% set mgdOnlyCloseout = config('MgdSoldOut.config.onlyCloseoutProducts') %}
     {% set mgdSoldOut = product.availableStock <= mgdThreshold and (not mgdOnlyCloseout or product.isCloseout) %}
     {% set mgdStyle = config('MgdSoldOut.config.listingStyle')|default('badge') %}
