@@ -2,7 +2,7 @@
 
 ## [2.5.5] - 2026-12-03
 
-- Farben nur noch Schwarz, Weiß und Rot, neues rotes Plugin-Symbol, Hinweis auf der Produktseite ruhiger, Bestandsgrenze nie negativ, neuer Baukasten.
+- Farben nur noch Schwarz, Weiß und Rot, neues rotes Plugin-Symbol, Hinweis auf der Produktseite ruhiger, Bestandsgrenze nie negativ, neuer Baukasten 1.22.1.
 
 ## [2.5.4] - 2026-12-03
 

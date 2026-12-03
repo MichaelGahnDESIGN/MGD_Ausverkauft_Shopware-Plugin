@@ -1,6 +1,6 @@
 # Version 2.5.5
 
-Neue Farben und neuer Baukasten. Deine Einstellungen bleiben erhalten.
+Neue Farben und neuer Baukasten (1.22.1). Deine Einstellungen bleiben erhalten.
 
 - Farben nur noch Schwarz, Weiß und Rot, dazu ein neues rotes Plugin-Symbol.
 - Der Hinweis auf der Produktseite ist ruhiger: Rahmen rundum und rotes Schild.
