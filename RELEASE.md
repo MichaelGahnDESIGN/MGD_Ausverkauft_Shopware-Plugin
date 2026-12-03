@@ -1,7 +1,8 @@
-# Version 2.1.1
+# Version 2.5.5
 
-Aktueller Baukasten, einheitliche Version. Einstellungen und Fachlogik bleiben unverändert.
+Neue Farben und neuer Baukasten. Deine Einstellungen bleiben erhalten.
 
-- Admin-Seite **Einstellungen → Erweiterungen → MGD Ausverkauft** mit dem neuen Baukasten (Version 1.15.0).
-- Nach einem Update meldet sich das Plugin sofort bei theme.michael-gahn.de.
+- Farben nur noch Schwarz, Weiß und Rot, dazu ein neues rotes Plugin-Symbol.
+- Der Hinweis auf der Produktseite ist ruhiger: Rahmen rundum und rotes Schild.
+- Eine negative Bestandsgrenze wird jetzt wie 0 behandelt.
 - Nach dem Update auf dem Server: `bin/console cache:clear`, danach `bin/console scheduled-task:register`. Eine Shop-Sicherung vor Updates bleibt empfohlen.

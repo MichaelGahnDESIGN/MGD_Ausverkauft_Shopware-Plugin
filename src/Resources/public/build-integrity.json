@@ -7,7 +7,7 @@
     "src/Resources/app/storefront/src/scss/base.scss": "50ea65654e77366c06e5a27e8bfa8ebd7219ee879cc61d73152f87301d476fd1"
   },
   "outputs": {
-    "administration/js/mgd-sold-out.js": "cf05651f166bc7e3ce89ddd25efc12a254a117d92161021f45e44733ad4667d2",
+    "administration/js/mgd-sold-out.js": "1bd5fe0d253abe19fa47dce04b7eec04506712398ed912f89e9b7cc22f1bd349",
     "storefront/plugin.css": "9d7a491bb3d52a5b32fa9a0f4d3f8c1146fb693627f69c588f86a60cd2703cb5"
   }
 }
