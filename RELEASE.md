@@ -1,8 +1,7 @@
-# Version 2.5.5
+# Version 2.5.6
 
-Neue Farben und neuer Baukasten (1.22.1). Deine Einstellungen bleiben erhalten.
+Gemeinsamer MGD-Baukasten 1.23.0: kleine Verbesserungen bei der Konto-Verbindung und bei Link-Farben im Admin. Dein Shop (das, was Kunden sehen) ändert sich nicht.
 
-- Farben nur noch Schwarz, Weiß und Rot, dazu ein neues rotes Plugin-Symbol.
-- Der Hinweis auf der Produktseite ist ruhiger: Rahmen rundum und rotes Schild.
-- Eine negative Bestandsgrenze wird jetzt wie 0 behandelt.
+Deine Einstellungen bleiben erhalten.
+
 - Nach dem Update auf dem Server: `bin/console cache:clear`, danach `bin/console scheduled-task:register`. Eine Shop-Sicherung vor Updates bleibt empfohlen.

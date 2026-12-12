@@ -23,7 +23,7 @@ $check(!str_contains($services, 'GitHubReleaseUpdater') && !str_contains($servic
 $check(!is_dir($root . '/src/Service') && !is_dir($root . '/src/ScheduledTask') && !str_contains($read('src/Resources/config/config.xml'), 'automaticUpdates'), 'alter Updater und Schalter raus');
 $check(str_contains($services, 'StockThresholdCartValidator'), 'Warenkorb-Prüfung bleibt angemeldet');
 $check(str_contains($kitServices, '<argument>mgd-ausverkauft-shopware</argument>') && str_contains($kitServices, '<argument>MgdSoldOut</argument>') && str_contains($kitServices, '<argument>plugin-ausverkauft-shopware</argument>'), 'Produkt, technischer Name, Katalog-Kennung');
-$check((bool) preg_match('~<argument>false</argument>\s*</service>~', $kitServices), 'Lizenz aus');
+$check((bool) preg_match('~<argument>false</argument>\s*(<!--[^>]*-->\s*<call method="setOwnPro"><argument>false</argument></call>\s*)?</service>~', $kitServices), 'Lizenz aus');  // Kit 1.23: setOwnPro-Zeile erlaubt
 $check(str_contains($plugin, "ShopwareKit::forUninstall(\$uninstallContext, \$this->container->get(SystemConfigService::class), 'mgd-ausverkauft-shopware')?->uninstall(\$uninstallContext)"), 'Abmelden beim Deinstallieren');
 $check(str_contains($plugin, "ShopwareKit::forLifecycle(\$updateContext, \$this->container->get(SystemConfigService::class), 'mgd-ausverkauft-shopware')?->reportNow()"), 'Melden nach dem Update');
 $check($adminJs === $read('src/Kit/Platform/Shopware/administration/mgd-kit.js'), 'Admin-JS = Kit-Seite');
