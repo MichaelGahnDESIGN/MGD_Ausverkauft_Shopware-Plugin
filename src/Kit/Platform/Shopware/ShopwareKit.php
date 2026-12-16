@@ -8,6 +8,7 @@ use Mgd\SoldOut\Kit\Install\{CallbackStore, CurlTransport, InstallClient, Transp
 use Mgd\SoldOut\Kit\Account\{Account, AccountFiles};
 use Mgd\SoldOut\Kit\Catalog\{MediaCache, Recommendations};
 use Mgd\SoldOut\Kit\License\{CurlPost, HttpPost, LicenseClient};
+use Mgd\SoldOut\Kit\Config\ConfigService;
 
 // Einstieg für Shopware-Plugins (docs/PLUGIN-BAUKASTEN.md, Kapitel Shopware). Wird per services.xml gebaut
 // Zustand in der SystemConfig unter <Technischer Name>.config.*
@@ -18,7 +19,7 @@ final class ShopwareKit
     public const VERSION_RE = '/^[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}$/D';
 
     // alles was das Kit in der SystemConfig ablegt
-    public const CONFIG_NAMES = ['installState', 'installReport', 'mgdKitUpdates', 'mgdKitRecommendations', 'mgdKitLicense', 'mgdKitAccount', 'mgdKitIntegrity'];
+    public const CONFIG_NAMES = ['installState', 'installReport', 'mgdKitUpdates', 'mgdKitRecommendations', 'mgdKitLicense', 'mgdKitAccount', 'mgdKitIntegrity', 'mgdKitConfigSnaps'];
 
     private ?ApiHandler $handler = null;
     // eigener Reiter "Lizenzen" (Theme), kommt per <call> aus services.xml. Konstruktor bleibt wie er ist
@@ -53,6 +54,36 @@ final class ShopwareKit
         $this->rootDir = $rootDir !== '' ? $rootDir : $technicalName;
     }
 
+    // Konfiguration sichern: Katalog-Datei, '' = Standardort src/Resources/config/optionen.json
+    private string $configCatalog = '';
+    private ?\Closure $configSanitize = null;
+
+    public function setConfig(string $catalogFile, ?\Closure $sanitize = null): void
+    {
+        $this->configCatalog = $catalogFile;
+        $this->configSanitize = $sanitize;
+    }
+
+    /** ohne Katalog-Datei ist der Baustein aus */
+    public function configApi(): ConfigApi
+    {
+        $svc = null;
+        $version = '';
+        try {
+            $file = $this->configCatalog !== '' ? $this->configCatalog : dirname(__DIR__, 3) . '/Resources/config/optionen.json';
+            $cat = ConfigService::catalogFrom($file, $this->product);
+            $version = (string) ($this->shop->plugin($this->technicalName)['version'] ?? '');
+            if ($cat !== null && preg_match(self::VERSION_RE, $version) === 1) {
+                $svc = new ConfigService($cat, new ConfigStoreShopware($this->shop, $this->technicalName, $cat),
+                    fn (string $e): bool => $this->allows($e), $this->configSanitize);
+            }
+        } catch (\Throwable) {
+            $svc = null;
+        }
+
+        return new ConfigApi($svc, $version);
+    }
+
     public function setOwnPro(bool $on): void
     {
         $this->ownPro = $on;
@@ -83,11 +114,17 @@ final class ShopwareKit
     public function runDailyCheck(): void
     {
         try {
-            if ($this->integritySku === '' || !$this->licenseEnabled) {
+            $free = $this->integritySku === '' && !$this->licenseEnabled;
+            if (!$free && ($this->integritySku === '' || !$this->licenseEnabled)) {
                 return;
             }
             $version = (string) ($this->shop->plugin($this->technicalName)['version'] ?? '');
             if (preg_match(self::VERSION_RE, $version) !== 1) {
+                return;
+            }
+            if ($free) {
+                $this->runFreeCheck($version);
+
                 return;
             }
             $check = new \Mgd\SoldOut\Kit\License\DailyCheck($this->license(), $this->store('mgdKitIntegrity'),
@@ -95,6 +132,47 @@ final class ShopwareKit
             $check->run($this->integritySku, $version, $this->integrityDir);
         } catch (\Throwable) {
         }
+    }
+
+    // Themes + Gratis-Plugins (Kit 1.32): Glocke im Admin + Mail an die Shop-Adresse, einmal je Befund
+    private function runFreeCheck(string $version): void
+    {
+        if (!\Mgd\SoldOut\Kit\License\FreeIntegrity::applies($this->product)) {
+            return;
+        }
+        $dir = $this->pluginDir();
+        if ($dir === '') {
+            return;
+        }
+        $r = \Mgd\SoldOut\Kit\License\FreeIntegrity::run(\Mgd\SoldOut\Kit\License\FreeIntegrity::targets($dir, $version), $this->product, $version,
+            fn (int $i): CallbackStore => $this->store('mgdKitIntegrity'), $this->http ?? new CurlTransport('MGDKit/1.0 (shopware6)'));
+        if ($r['notify'] && $this->shop instanceof AdminWarn) {
+            $m = \Mgd\SoldOut\Kit\License\FreeIntegrity::message($this->pluginName, $this->shop->domain(), $version, $r['changed']);
+            $this->shop->warnAdmin($m['subject'], sprintf(\Mgd\SoldOut\Kit\License\FreeIntegrity::WARN, $this->pluginName), $m['body']);
+        }
+    }
+
+    // Plugin-Ordner = erster Ordner nach oben mit composer.json
+    private function pluginDir(): string
+    {
+        if ($this->integrityDir !== '') {
+            return $this->integrityDir;
+        }
+        $d = __DIR__;
+        for ($i = 0; $i < 6; $i++) {
+            $d = dirname($d);
+            if (is_file($d . '/composer.json')) {
+                return $d;
+            }
+        }
+
+        return '';
+    }
+
+    // nur Tests
+    public function setPluginDir(string $dir): void
+    {
+        $this->integrityDir = $dir;
     }
 
     public function handler(): ApiHandler
