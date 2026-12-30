@@ -55,7 +55,7 @@ Das Plugin ist insbesondere für Shops gedacht, in denen ausverkaufte Produkte a
 * Konfiguration über die Shopware-Plugin-Einstellungen
 * keine Änderung an Shopware-Core-Dateien
 * updatesichere Storefront-Erweiterung über Twig und SCSS
-* Admin-Seite **MGD Ausverkauft** (ab 1.1.0) mit Info, Updates (Knopf „Jetzt aktualisieren“), weiteren Plugins und dem Schalter „Installation melden“
+* Admin-Seite **MGD Ausverkauft** (ab 1.1.0) mit Info, Updates (Knopf „Jetzt aktualisieren“), weiteren Plugins und dem Schalter „Automatische Updates“
 * Release-ZIP wird automatisch über GitHub Actions erzeugt
 
 ## Beispiel der Bestandsgrenze
@@ -186,7 +186,7 @@ Der alte GitHub-Update-Check mit dem Schalter „GitHub-Updates“ ist seit 1.1.
 
 Die Liste steht auf der Seite **Einstellungen → Erweiterungen → MGD Ausverkauft**. Sie kommt von theme.michael-gahn.de und wird 15 Minuten zwischengespeichert. Es wird nichts automatisch installiert. Im Shop für Besucher gibt es keine Anfrage an theme.michael-gahn.de.
 
-## Installation melden (ab 1.1.0)
+## Automatische Updates (ab 1.1.0)
 
 Das Plugin kann sich bei theme.michael-gahn.de anmelden (Plugin, Version, Shopsystem, Domain und eine zufällige Installations-ID). Der Schalter steht auf der Seite **MGD Ausverkauft**. Aus = der Eintrag wird gelöscht. Deinstallierst du das Plugin, wird der Eintrag ebenfalls gelöscht. Das Plugin funktioniert immer voll, auch ohne Meldung.
 
